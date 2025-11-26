@@ -4,7 +4,7 @@ version := "0.1.0-SNAPSHOT"
 
 scalaVersion := "2.13.14"
 
-crossScalaVersions := Seq("2.12.17", "2.13.14", "3.3.1")
+crossScalaVersions := Seq("2.12.20", "2.13.14", "3.3.1")
 
 // Organization and metadata
 ThisBuild / organization := "com.openbankproject"
@@ -13,6 +13,11 @@ ThisBuild / organizationHomepage := Some(url("https://www.openbankproject.com/")
 
 // Dependencies
 libraryDependencies ++= Seq(
+  "io.circe" %% "circe-core" % "0.14.10",
+  "io.circe" %% "circe-parser" % "0.14.10",
+  // JSON Schema generation
+  "com.github.andyglow" %% "scala-jsonschema" % "0.7.11",
+  "com.github.andyglow" %% "scala-jsonschema-circe-json" % "0.7.11",
   "org.scalatest" %% "scalatest" % "3.2.19" % Test
 )
 
@@ -55,10 +60,8 @@ ThisBuild / developers := List(
   )
 )
 
-// POM customization for Maven Central
-pomExtra := (
-  <description>Open Bank Project Scala Library - A comprehensive library for banking operations</description>
-)
+// Project description (will be used in generated POM)
+description := "Open Bank Project Scala Library - A comprehensive library for banking operations"
 
 // Cross-compilation settings
 crossPaths := true
